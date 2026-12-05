@@ -68,5 +68,6 @@ export const collections = [
     id: 'fluid-art',
     title: 'Abstract Fluid Art',
     cover: '/images/design/cover-fluid-art.jpg',
+    href: '/test/collections/abstract-fluid-art',
   },
 ];

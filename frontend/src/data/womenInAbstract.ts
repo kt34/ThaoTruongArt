@@ -1,16 +1,21 @@
 import type { Artwork, Collection } from './types';
 
-// Women in Abstract, from the "Women figures collection" deck (slides 2–9).
+// Women in Abstract, from the "Women figures collection" deck (slides 2–9),
+// with the photos and wording from Thao's feedback (Nov 2026).
 const dir = '/images/women-in-abstract';
+
+// Figures with a close-up of the canvas edge show it second, before the room photo.
+const WITH_EDGE_PHOTO = [1, 6, 7];
 
 const figure = (n: number, size: string): Artwork => ({
   slug: `women-figure-${n}`,
-  name: `Women Figure #${n}`,
+  name: `Woman Figure #${n}`,
   card: `${dir}/figure-${n}-card.jpg`,
   cardHover: `${dir}/figure-${n}-room-card.jpg`,
   images: [
     { src: `${dir}/figure-${n}.jpg`, caption: 'The painting' },
-    { src: `${dir}/figure-${n}-room.jpg`, caption: 'Shown in a room (for display only, not to scale)' },
+    ...(WITH_EDGE_PHOTO.includes(n) ? [{ src: `${dir}/figure-${n}-edge.jpg`, caption: 'Close-up of the canvas edge' }] : []),
+    { src: `${dir}/figure-${n}-room.jpg`, caption: 'Shown in a room' },
   ],
   details: [
     { label: 'Medium', value: 'Acrylic' },
@@ -21,10 +26,12 @@ const figure = (n: number, size: string): Artwork => ({
 export const womenInAbstract: Collection = {
   slug: 'women-in-abstract',
   title: 'Women in Abstract',
-  intro: 'Original acrylic paintings of the female figure, from Thao’s exhibition collection.',
-  feature: { src: `${dir}/figure-7-room.jpg`, alt: 'Women Figure #7 framed on a living room wall' },
+  intro:
+    'Bring warmth and inspiration into your space with expressive abstract portraits that celebrate the grace, strength, and beauty of women.',
   noun: { singular: 'artwork', plural: 'artworks' },
-  tags: ['Original artwork', 'Exhibition collection'],
+  // Each on its own line; text in brackets keeps its own case.
+  tags: ['Original artwork (Unframed)', 'Exhibition collection'],
+  titleAboveImages: true,
   cardFit: 'contain',
   commission: false,
   enquire: true,

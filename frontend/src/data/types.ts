@@ -14,16 +14,21 @@ export interface Artwork {
   images: ArtworkImage[];
   // Optional facts shown beside the gallery, e.g. medium and size.
   details?: { label: string; value: string }[];
+  // Labels for this artwork when they differ from the collection's `tags`.
+  tags?: string[];
+  // Several panels sold together (changes the enquiry wording to "this set").
+  isSet?: boolean;
 }
 
 export interface Collection {
   slug: string;
   title: string;
   intro: string;
-  feature: { src: string; alt: string };
+  // Photo beside the intro on the collection page; leave out for a text-only banner.
+  feature?: { src: string; alt: string };
   // Used in "7 portraits", "More pet portraits", "All pet portraits".
   noun: { singular: string; plural: string };
-  // Small labels shown above an artwork's name (e.g. "Original artwork").
+  // Small labels shown with an artwork's name, one per line (e.g. "Original artwork (Unframed)").
   tags?: string[];
   // "cover" fills a square tile; "contain" shows the whole painting (for unusual shapes).
   cardFit: 'cover' | 'contain';
@@ -31,6 +36,8 @@ export interface Collection {
   commission: boolean;
   // On phones, show the artwork's name above the image (default: below the thumbnails).
   mobileTitleFirst?: boolean;
+  // Put the name and tags above the images on every screen size, with the details beside the image.
+  titleAboveImages?: boolean;
   // Show a small "Enquire about this piece" button on each artwork page (email pre-filled with its name).
   enquire?: boolean;
   artworks: Artwork[];

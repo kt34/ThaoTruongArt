@@ -20,7 +20,7 @@ const steps = [
   {
     icon: <Brush />,
     title: 'Your portrait',
-    text: 'Hand-painted in oil, with a signed certificate of authenticity.',
+    text: 'Hand-painted in acrylic, with a signed certificate of authenticity.',
   },
 ];
 
