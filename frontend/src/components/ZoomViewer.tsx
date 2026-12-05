@@ -278,9 +278,6 @@ const ZoomViewer = ({ images, alt, index, go }: ZoomViewerProps) => {
         }}
       >
         {multiple && `Image ${index + 1}/${images.length}`}
-        <Box component="span" sx={{ display: { xs: 'inline', md: 'none' }, opacity: 0.7 }}>
-          {multiple ? ' · ' : ''}Pinch or double-tap to zoom
-        </Box>
       </Typography>
     </Box>
   );
