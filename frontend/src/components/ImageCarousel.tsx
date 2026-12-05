@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
-import { Box, Dialog, IconButton, Typography } from '@mui/material';
+import { Box, Dialog, IconButton } from '@mui/material';
 import { ChevronLeft, ChevronRight, Close, ZoomIn } from '@mui/icons-material';
 import { AnimatePresence, motion } from 'framer-motion';
 import type { ArtworkImage } from '../data/types';
+import ZoomViewer from './ZoomViewer';
 import { colors } from '../constants';
 import { imageRadius } from '../styles';
 
@@ -54,12 +55,10 @@ interface StageProps {
   go: (step: number) => void;
   height: object | string;
   onImageClick?: () => void;
-  // Reports each image's natural height / width once it loads.
-  onImageRatio?: (src: string, ratio: number) => void;
 }
 
-// The sliding image area, shared by the inline carousel and the fullscreen view.
-const Stage = ({ images, alt, index, direction, go, height, onImageClick, onImageRatio }: StageProps) => {
+// The sliding image area on the page (fullscreen uses ZoomViewer).
+const Stage = ({ images, alt, index, direction, go, height, onImageClick }: StageProps) => {
   const multiple = images.length > 1;
   const image = images[index];
 
@@ -88,10 +87,6 @@ const Stage = ({ images, alt, index, direction, go, height, onImageClick, onImag
             else if (info.offset.x > SWIPE_THRESHOLD) go(-1);
           }}
           onClick={onImageClick}
-          onLoad={(e) => {
-            const img = e.currentTarget;
-            if (img.naturalWidth) onImageRatio?.(image.src, img.naturalHeight / img.naturalWidth);
-          }}
           draggable={false}
           style={{
             position: 'absolute',
@@ -122,9 +117,6 @@ const Stage = ({ images, alt, index, direction, go, height, onImageClick, onImag
 const ImageCarousel = ({ images, alt, title, header, mobileTitleFirst = false }: ImageCarouselProps) => {
   const [[index, direction], setPage] = useState<[number, number]>([0, 0]);
   const [fullscreen, setFullscreen] = useState(false);
-  // Each image's height / width, so the fullscreen view can hug the photo and keep the counter just below it.
-  const [ratios, setRatios] = useState<Record<string, number>>({});
-  const rememberRatio = useCallback((src: string, ratio: number) => setRatios((r) => (r[src] === ratio ? r : { ...r, [src]: ratio })), []);
   const multiple = images.length > 1;
 
   const go = useCallback(
@@ -250,29 +242,8 @@ const ImageCarousel = ({ images, alt, title, header, mobileTitleFirst = false }:
         >
           <Close />
         </IconButton>
-        <Box sx={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', px: { xs: 1, md: 4 }, py: { xs: 8, md: 6 } }}>
-          <Stage
-            images={images}
-            alt={alt}
-            index={index}
-            direction={direction}
-            go={go}
-            onImageRatio={rememberRatio}
-            // As tall as the photo needs at full width, but never taller than the screen allows.
-            height={
-              ratios[current.src]
-                ? {
-                    xs: `min(calc(100vh - 150px), calc((100vw - 16px) * ${ratios[current.src]}))`,
-                    md: `min(calc(100vh - 150px), calc((100vw - 64px) * ${ratios[current.src]}))`,
-                  }
-                : 'calc(100vh - 150px)'
-            }
-          />
-          {multiple && (
-            <Typography aria-live="polite" sx={{ textAlign: 'center', mt: 1.5, opacity: 0.85, letterSpacing: '0.04em' }}>
-              Image {index + 1}/{images.length}
-            </Typography>
-          )}
+        <Box sx={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', px: { xs: 0, md: 4 }, pt: { xs: 8, md: 6 }, pb: { xs: 9, md: 7 } }}>
+          <ZoomViewer images={images} alt={alt} index={index} go={go} />
         </Box>
       </Dialog>
     </Box>
