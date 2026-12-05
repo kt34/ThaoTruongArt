@@ -12,6 +12,8 @@ interface ImageCarouselProps {
   alt: string;
   // Shown beside the image on desktop (above it on phones), with the thumbnails underneath.
   title?: ReactNode;
+  // Shown above the images on every screen size (the title then holds just the details).
+  header?: ReactNode;
   // On phones, show the title above the image instead of below the thumbnails.
   mobileTitleFirst?: boolean;
 }
@@ -52,10 +54,12 @@ interface StageProps {
   go: (step: number) => void;
   height: object | string;
   onImageClick?: () => void;
+  // Reports each image's natural height / width once it loads.
+  onImageRatio?: (src: string, ratio: number) => void;
 }
 
 // The sliding image area, shared by the inline carousel and the fullscreen view.
-const Stage = ({ images, alt, index, direction, go, height, onImageClick }: StageProps) => {
+const Stage = ({ images, alt, index, direction, go, height, onImageClick, onImageRatio }: StageProps) => {
   const multiple = images.length > 1;
   const image = images[index];
 
@@ -84,6 +88,10 @@ const Stage = ({ images, alt, index, direction, go, height, onImageClick }: Stag
             else if (info.offset.x > SWIPE_THRESHOLD) go(-1);
           }}
           onClick={onImageClick}
+          onLoad={(e) => {
+            const img = e.currentTarget;
+            if (img.naturalWidth) onImageRatio?.(image.src, img.naturalHeight / img.naturalWidth);
+          }}
           draggable={false}
           style={{
             position: 'absolute',
@@ -111,9 +119,12 @@ const Stage = ({ images, alt, index, direction, go, height, onImageClick }: Stag
   );
 };
 
-const ImageCarousel = ({ images, alt, title, mobileTitleFirst = false }: ImageCarouselProps) => {
+const ImageCarousel = ({ images, alt, title, header, mobileTitleFirst = false }: ImageCarouselProps) => {
   const [[index, direction], setPage] = useState<[number, number]>([0, 0]);
   const [fullscreen, setFullscreen] = useState(false);
+  // Each image's height / width, so the fullscreen view can hug the photo and keep the counter just below it.
+  const [ratios, setRatios] = useState<Record<string, number>>({});
+  const rememberRatio = useCallback((src: string, ratio: number) => setRatios((r) => (r[src] === ratio ? r : { ...r, [src]: ratio })), []);
   const multiple = images.length > 1;
 
   const go = useCallback(
@@ -142,15 +153,16 @@ const ImageCarousel = ({ images, alt, title, mobileTitleFirst = false }: ImageCa
       sx={{
         display: 'grid',
         gridTemplateColumns: { xs: '1fr', md: '8fr 4fr' },
-        gridTemplateRows: { md: 'auto 1fr' },
+        gridTemplateRows: { md: header ? 'auto auto 1fr' : 'auto 1fr' },
         gridTemplateAreas: {
-          xs: mobileTitleFirst ? '"title" "stage" "thumbs"' : '"stage" "thumbs" "title"',
-          md: '"stage title" "stage thumbs"',
+          xs: `${header ? '"header" ' : ''}${mobileTitleFirst ? '"title" "stage" "thumbs"' : '"stage" "thumbs" "title"'}`,
+          md: `${header ? '"header header" ' : ''}"stage title" "stage thumbs"`,
         },
         columnGap: { md: 6 },
         alignItems: 'start',
       }}
     >
+      {header && <Box sx={{ gridArea: 'header', mb: { xs: 3, md: 4 } }}>{header}</Box>}
       {title && (
         <Box sx={{ gridArea: 'title', mt: { xs: mobileTitleFirst ? 0 : 3.5, md: 0 }, mb: { xs: mobileTitleFirst ? 3 : 0, md: 3.5 } }}>{title}</Box>
       )}
@@ -239,11 +251,28 @@ const ImageCarousel = ({ images, alt, title, mobileTitleFirst = false }: ImageCa
           <Close />
         </IconButton>
         <Box sx={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', px: { xs: 1, md: 4 }, py: { xs: 8, md: 6 } }}>
-          <Stage images={images} alt={alt} index={index} direction={direction} go={go} height="calc(100vh - 160px)" />
-          <Typography sx={{ textAlign: 'center', mt: 2, opacity: 0.85, letterSpacing: '0.04em' }}>
-            {current.caption}
-            {multiple && ` · ${index + 1} / ${images.length}`}
-          </Typography>
+          <Stage
+            images={images}
+            alt={alt}
+            index={index}
+            direction={direction}
+            go={go}
+            onImageRatio={rememberRatio}
+            // As tall as the photo needs at full width, but never taller than the screen allows.
+            height={
+              ratios[current.src]
+                ? {
+                    xs: `min(calc(100vh - 150px), calc((100vw - 16px) * ${ratios[current.src]}))`,
+                    md: `min(calc(100vh - 150px), calc((100vw - 64px) * ${ratios[current.src]}))`,
+                  }
+                : 'calc(100vh - 150px)'
+            }
+          />
+          {multiple && (
+            <Typography aria-live="polite" sx={{ textAlign: 'center', mt: 1.5, opacity: 0.85, letterSpacing: '0.04em' }}>
+              Image {index + 1}/{images.length}
+            </Typography>
+          )}
         </Box>
       </Dialog>
     </Box>

@@ -53,18 +53,6 @@ const portraits: Artwork[] = [
       { src: `${dir}/awesome-three-easel.jpg`, caption: 'On the easel' },
     ],
   },
-  {
-    slug: 'trixy',
-    name: 'Trixy',
-    card: `${dir}/trixy-card.jpg`,
-    images: [{ src: `${dir}/trixy.jpg`, caption: 'The painting' }],
-  },
-  {
-    slug: 'guinea-pigs',
-    name: 'Guinea Pigs',
-    card: `${dir}/guinea-pigs-card.jpg`,
-    images: [{ src: `${dir}/guinea-pigs.jpg`, caption: 'The painting' }],
-  },
 ];
 
 export const petPortraits: Collection = {
@@ -72,10 +60,6 @@ export const petPortraits: Collection = {
   title: 'Pet Portraits',
   intro:
     'Celebrate the special bond you share with your beloved pet through a custom portrait that captures their unique personality, charm, and spirit.',
-  feature: {
-    src: `${dir}/awesome-three-easel.jpg`,
-    alt: 'The Awesome Three, a pet portrait of a dog and two cats, on an easel in the studio',
-  },
   noun: { singular: 'portrait', plural: 'portraits' },
   cardFit: 'cover',
   commission: true,

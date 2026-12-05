@@ -4,8 +4,8 @@ import { Close, MailOutline } from '@mui/icons-material';
 import EmailActions from './EmailActions';
 import { colors, fonts } from '../constants';
 
-// Small "Enquire about this piece" pill that opens the email options with the artwork already named.
-const EnquireButton = ({ artworkName }: { artworkName: string }) => {
+// Small "Enquire about this piece" (or "this set") pill that opens the email options with the artwork already named.
+const EnquireButton = ({ artworkName, isSet = false }: { artworkName: string; isSet?: boolean }) => {
   const [open, setOpen] = useState(false);
 
   return (
@@ -33,7 +33,7 @@ const EnquireButton = ({ artworkName }: { artworkName: string }) => {
           '&:focus-visible': { outline: `2px solid ${colors.teal}`, outlineOffset: 2 },
         }}
       >
-        <MailOutline sx={{ fontSize: 16 }} /> Enquire about this piece
+        <MailOutline sx={{ fontSize: 16 }} /> Enquire about this {isSet ? 'set' : 'piece'}
       </Box>
 
       <Dialog
@@ -54,7 +54,7 @@ const EnquireButton = ({ artworkName }: { artworkName: string }) => {
           <EmailActions
             showAddress
             subject={`Enquiry: ${artworkName}`}
-            body={`Hi Thao,\n\nI'm interested in ${artworkName}. Could you tell me more about the price and availability?\n\n`}
+            body={`Hi Thao,\n\nI'm interested in ${artworkName}${isSet ? ' (set)' : ''}. Could you tell me more about the price and availability?\n\n`}
           />
         </Box>
       </Dialog>
