@@ -51,6 +51,7 @@ export const collections = [
     title: 'Australian Native Birds',
     cover: '/images/design/cover-australian-birds.jpg',
     coverPosition: 'center 90%',
+    href: '/test/collections/australian-native-birds',
   },
   {
     id: 'pet-portraits',
