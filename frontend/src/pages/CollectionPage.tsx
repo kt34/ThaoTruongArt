@@ -5,7 +5,7 @@ import Breadcrumbs from '../components/Breadcrumbs';
 import CommissionSection from '../components/CommissionSection';
 import { Container } from '../components/Layout';
 import type { Collection } from '../data/types';
-import { PREVIEW_HOME } from '../data/collections';
+import { HOME } from '../data/collections';
 import { colors } from '../constants';
 import { headingText, bodyText, imageRadius } from '../styles';
 
@@ -17,7 +17,7 @@ const CollectionPage = ({ collection }: { collection: Collection }) => (
         <Box sx={{ mb: { xs: 2.5, md: 3.5 } }}>
           <Breadcrumbs
             onDark
-            items={[{ label: 'Gallery Collections', to: PREVIEW_HOME, state: { scrollTo: 'collections' } }, { label: collection.title }]}
+            items={[{ label: 'Gallery Collections', to: HOME, state: { scrollTo: 'collections' } }, { label: collection.title }]}
           />
         </Box>
         <Box
