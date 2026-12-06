@@ -51,24 +51,24 @@ export const collections = [
     title: 'Australian Native Birds',
     cover: '/images/design/cover-australian-birds.jpg',
     coverPosition: 'center 90%',
-    href: '/test/collections/australian-native-birds',
+    href: '/collections/australian-native-birds',
   },
   {
     id: 'pet-portraits',
     title: 'Pet Portraits',
     cover: '/images/design/cover-pet-portraits.jpg',
-    href: '/test/collections/pet-portraits',
+    href: '/collections/pet-portraits',
   },
   {
     id: 'women-figures',
     title: 'Women in Abstract',
     cover: '/images/design/cover-women-abstract.jpg',
-    href: '/test/collections/women-in-abstract',
+    href: '/collections/women-in-abstract',
   },
   {
     id: 'fluid-art',
     title: 'Abstract Fluid Art',
     cover: '/images/design/cover-fluid-art.jpg',
-    href: '/test/collections/abstract-fluid-art',
+    href: '/collections/abstract-fluid-art',
   },
 ];

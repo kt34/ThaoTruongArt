@@ -1,13 +1,13 @@
 import { ThemeProvider, createTheme } from '@mui/material/styles';
 import { CssBaseline } from '@mui/material';
-import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useLocation, useParams } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Home from './pages/Home';
 import Collections from './pages/Collections';
 import Contact from './pages/Contact';
 import CollectionPage from './pages/CollectionPage';
 import ArtworkPage from './pages/ArtworkPage';
-import { galleryCollections, COLLECTIONS_BASE, PREVIEW_HOME } from './data/collections';
+import { galleryCollections, COLLECTIONS_BASE, HOME } from './data/collections';
 import Footer from './components/Footer';
 import PptxMatch from './pptx-match/PptxMatch';
 import Stats from './pages/Stats';
@@ -57,6 +57,12 @@ const theme = createTheme({
   },
 });
 
+// /test/collections/... (the pre-launch preview) → /collections/...
+const FromPreview = () => {
+  const rest = useParams()['*'] ?? '';
+  return <Navigate to={`/${rest}`} replace />;
+};
+
 const ScrollToSection = () => {
   const location = useLocation();
 
@@ -98,22 +104,16 @@ function App() {
                       <Contact />
                     </>
                   } />
-                  {/* Hidden preview: the same home page, but the finished collections are clickable. */}
-                  <Route path={PREVIEW_HOME} element={
-                    <>
-                      <Home />
-                      <Collections preview />
-                      <Contact />
-                    </>
-                  } />
+                  {/* The collections were previewed under /test before launch; send old links to the same page. */}
+                  <Route path="/test" element={<Navigate to="/" replace />} />
+                  <Route path="/test/*" element={<FromPreview />} />
                   {galleryCollections.flatMap((c) => [
                     <Route key={c.slug} path={`${COLLECTIONS_BASE}/${c.slug}`} element={<CollectionPage collection={c} />} />,
                     <Route key={`${c.slug}-artwork`} path={`${COLLECTIONS_BASE}/${c.slug}/:slug`} element={<ArtworkPage collection={c} />} />,
                   ])}
-                  <Route path={`${COLLECTIONS_BASE}/*`} element={<Navigate to={PREVIEW_HOME} replace state={{ scrollTo: 'collections' }} />} />
-                  {/* Public collection and painting pages are blocked for now; redirect to the gallery section. */}
-                  <Route path="/collections/*" element={<Navigate to="/" replace state={{ scrollTo: 'collections' }} />} />
-                  <Route path="/painting/*" element={<Navigate to="/" replace state={{ scrollTo: 'collections' }} />} />
+                  {/* Unknown collections and the old painting pages go to the gallery section. */}
+                  <Route path={`${COLLECTIONS_BASE}/*`} element={<Navigate to={HOME} replace state={{ scrollTo: 'collections' }} />} />
+                  <Route path="/painting/*" element={<Navigate to={HOME} replace state={{ scrollTo: 'collections' }} />} />
                 </Routes>
               </main>
             </>

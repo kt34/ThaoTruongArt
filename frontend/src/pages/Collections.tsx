@@ -5,27 +5,13 @@ import { Section, Container } from '../components/Layout';
 import { headingText, imageRadius, headerOffset } from '../styles';
 import { collections, colors, fonts } from '../constants';
 
-// `preview` (only on the hidden /test home page) makes finished collections clickable.
-// Without it, this is the public version: plain cards and "Full collections coming soon".
-const Collections = ({ preview = false }: { preview?: boolean }) => (
+// "Gallery Collections" on the home page: one card per collection, each linking to its page.
+const Collections = () => (
   <Section id="collections" bg={colors.teal} color={colors.white} sx={{ scrollMarginTop: headerOffset }}>
     <Container>
       <AnimatedSection>
-        <Typography component="h2" sx={{ ...headingText, textAlign: 'center', mb: 1.5 }}>
+        <Typography component="h2" sx={{ ...headingText, textAlign: 'center', mb: { xs: 5, md: 7 } }}>
           Gallery Collections
-        </Typography>
-        <Typography
-          sx={{
-            textAlign: 'center',
-            fontFamily: fonts.body,
-            fontSize: { xs: '0.9rem', md: '1rem' },
-            fontStyle: 'italic',
-            letterSpacing: '0.08em',
-            opacity: 0.8,
-            mb: { xs: 5, md: 7 },
-          }}
-        >
-          {preview ? 'More collections coming soon' : 'Full collections coming soon'}
         </Typography>
       </AnimatedSection>
 
@@ -37,7 +23,7 @@ const Collections = ({ preview = false }: { preview?: boolean }) => (
         }}
       >
         {collections.map((collection, index) => {
-          const href = preview ? collection.href : undefined;
+          const href = collection.href;
           return (
           <AnimatedSection key={collection.id} delay={index * 0.08}>
             <Box
@@ -70,11 +56,9 @@ const Collections = ({ preview = false }: { preview?: boolean }) => (
               </Box>
               <Box sx={{ textAlign: 'center', fontFamily: fonts.heading, fontSize: '1.15rem', py: 2.25, px: 1.5 }}>
                 {collection.title}
-                {preview && (
-                  <Box component="span" sx={{ display: 'block', mt: 0.5, fontFamily: fonts.body, fontSize: '0.85rem', letterSpacing: '0.06em', color: href ? colors.teal : 'text.secondary', fontStyle: href ? 'normal' : 'italic' }}>
-                    {href ? 'View collection →' : 'Coming soon'}
-                  </Box>
-                )}
+                <Box component="span" sx={{ display: 'block', mt: 0.5, fontFamily: fonts.body, fontSize: '0.85rem', letterSpacing: '0.06em', color: href ? colors.teal : 'text.secondary', fontStyle: href ? 'normal' : 'italic' }}>
+                  {href ? 'View collection →' : 'Coming soon'}
+                </Box>
               </Box>
             </Box>
           </AnimatedSection>

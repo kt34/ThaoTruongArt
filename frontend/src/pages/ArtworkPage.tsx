@@ -7,7 +7,7 @@ import Breadcrumbs from '../components/Breadcrumbs';
 import EnquireButton from '../components/EnquireButton';
 import { Container } from '../components/Layout';
 import type { Collection } from '../data/types';
-import { COLLECTIONS_BASE, PREVIEW_HOME } from '../data/collections';
+import { COLLECTIONS_BASE, HOME } from '../data/collections';
 import { colors, fonts } from '../constants';
 
 const MORE_COUNT = 3;
@@ -118,7 +118,7 @@ const ArtworkPage = ({ collection }: { collection: Collection }) => {
           <Box sx={{ mb: { xs: 3, md: 4 } }}>
             <Breadcrumbs
               items={[
-                { label: 'Gallery Collections', to: PREVIEW_HOME, state: { scrollTo: 'collections' } },
+                { label: 'Gallery Collections', to: HOME, state: { scrollTo: 'collections' } },
                 { label: collection.title, to: `${COLLECTIONS_BASE}/${collection.slug}` },
                 { label: artwork.name },
               ]}
